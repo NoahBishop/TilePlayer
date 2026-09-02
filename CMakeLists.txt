@@ -2,7 +2,10 @@ cmake_minimum_required(VERSION 3.19)
 project(VideoPlayer LANGUAGES CXX)
 
 # ---------- Qt6 配置 ----------
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
+find_package(Qt6 6.5 REQUIRED COMPONENTS
+    Core Widgets OpenGLWidgets Gui Multimedia
+)
+find_package(OpenGL REQUIRED)
 qt_standard_project_setup()
 
 # ---------- FFmpeg 配置 ----------
@@ -28,22 +31,71 @@ set(FFMPEG_DLLS
     "${FFMPEG_BIN_DIR}/avutil-58.dll"
 )
 
+# ---------- 源文件 ----------
+set(SOURCES
+    main.cpp
+
+    core/PlayerCore.cpp
+    core/Demuxer.cpp
+    core/VideoDecoder.cpp
+    core/AudioDecoder.cpp
+    core/AudioOutput.cpp
+    core/AVSync.cpp
+    core/PacketQueue.cpp
+    core/FrameQueue.cpp
+
+    renderer/VideoRenderer.cpp
+
+    ui/SingleVideoPlayer.cpp
+    ui/VideoPanel.cpp
+)
+
+set(HEADERS
+    core/PlayerCore.h
+    core/Demuxer.h
+    core/VideoDecoder.h
+    core/AudioDecoder.h
+    core/AudioOutput.h
+    core/AVSync.h
+    core/PacketQueue.h
+    core/FrameQueue.h
+
+    renderer/VideoRenderer.h
+
+    ui/SingleVideoPlayer.h
+    ui/VideoPanel.h
+
+    utils/Logger.h
+)
+
+set(CMAKE_AUTORCC ON)
+
 # ---------- 可执行文件 ----------
 qt_add_executable(VideoPlayer
     WIN32 MACOSX_BUNDLE
-    main.cpp
-    mainwindow.cpp
-    mainwindow.h
-    mainwindow.ui
+    ${SOURCES}
+    ${HEADERS}
+    ui/SingleVideoPlayer.ui
+    ui/VideoPanel.ui
+    icons.qrc
 )
 
-target_include_directories(VideoPlayer PRIVATE ${FFMPEG_INCLUDE_DIR})
+target_include_directories(VideoPlayer PRIVATE
+    ${CMAKE_SOURCE_DIR}
+    ${FFMPEG_INCLUDE_DIR}
+)
+
 target_link_libraries(VideoPlayer PRIVATE
     ${FFMPEG_LIBRARIES}
     Qt::Core
     Qt::Widgets
+    Qt::OpenGLWidgets
+    Qt::Gui
+    Qt::Multimedia
+    OpenGL::GL
 )
 
+# ---------- 拷贝 FFmpeg DLL ----------
 foreach(dll ${FFMPEG_DLLS})
     add_custom_command(TARGET VideoPlayer POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_if_different

@@ -1,17 +1,19 @@
-#include "mainwindow.h"
-extern "C" {
-#include <libavformat/avformat.h>
-#include <libavcodec/avcodec.h>
-#include <libswscale/swscale.h>
-#include <libavutil/imgutils.h>
-}
-
 #include <QApplication>
+#include "ui/SingleVideoPlayer.h"
+#include <QFile>
+
+extern "C"
+{
+#include <libavformat/avformat.h>
+}
 
 int main(int argc, char *argv[])
 {
-    QApplication a(argc, argv);
-    MainWindow w;
-    w.show();
-    return QApplication::exec();
+    QApplication app(argc, argv);
+    app.setApplicationName("VideoPlayer");
+
+    SingleVideoPlayer window;
+    window.show();
+
+    return app.exec();
 }
