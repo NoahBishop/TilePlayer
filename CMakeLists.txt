@@ -48,6 +48,8 @@ set(SOURCES
 
     ui/SingleVideoPlayer.cpp
     ui/VideoPanel.cpp
+    ui/launcherwindow.cpp
+    ui/MultiVideoPlayer.cpp
 )
 
 set(HEADERS
@@ -64,6 +66,8 @@ set(HEADERS
 
     ui/SingleVideoPlayer.h
     ui/VideoPanel.h
+    ui/launcherwindow.h
+    ui/MultiVideoPlayer.h
 
     utils/Logger.h
 )
@@ -77,6 +81,8 @@ qt_add_executable(VideoPlayer
     ${HEADERS}
     ui/SingleVideoPlayer.ui
     ui/VideoPanel.ui
+    ui/launcherwindow.ui
+    ui/MultiVideoPlayer.ui
     icons.qrc
 )
 
@@ -94,6 +100,10 @@ target_link_libraries(VideoPlayer PRIVATE
     Qt::Multimedia
     OpenGL::GL
 )
+
+if(WIN32)
+    target_sources(VideoPlayer PRIVATE resources/app.rc)
+endif()
 
 # ---------- 拷贝 FFmpeg DLL ----------
 foreach(dll ${FFMPEG_DLLS})

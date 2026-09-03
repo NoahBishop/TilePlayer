@@ -15,19 +15,14 @@ public:
     explicit FrameQueue(int maxSize = 16);
     ~FrameQueue();
 
-    // 入队（取得所有权）
     void push(AVFrame *frame);
 
-    // 查看队头（不移除，不转移所有权）
     AVFrame *peek();
 
-    // 移除并释放队头
     void pop();
 
-    // 清空所有帧
     void flush();
 
-    // 终止
     void abort();
 
     void reset();

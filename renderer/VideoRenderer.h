@@ -9,7 +9,6 @@ extern "C"
 #include <libavutil/frame.h>
 }
 
-// 继承关系修改为 protected QOpenGLFunctions_3_3_Core
 class VideoRenderer : public QOpenGLWidget, protected QOpenGLFunctions_3_3_Core
 {
     Q_OBJECT
@@ -24,7 +23,6 @@ public:
     explicit VideoRenderer(QWidget *parent = nullptr);
     ~VideoRenderer() override;
 
-    // 在主线程调用，上传帧数据并触发重绘
     void updateFrame(AVFrame *frame);
     void setDisplayMode(DisplayMode mode);
     void cleanScreen();

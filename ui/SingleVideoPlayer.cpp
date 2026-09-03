@@ -13,6 +13,7 @@ SingleVideoPlayer::SingleVideoPlayer(QWidget *parent)
     : QMainWindow(parent), ui(new Ui::SingleVideoPlayer)
 {
     ui->setupUi(this);
+    setWindowIcon(QIcon(":/icons/media.png"));
 
     videoPanel_ = new VideoPanel(this);
     setCentralWidget(videoPanel_);
@@ -22,6 +23,8 @@ SingleVideoPlayer::SingleVideoPlayer(QWidget *parent)
         statusBar()->showMessage(message, 5000);
         QMessageBox::warning(this, tr("Playback Error"), message); });
     connect(videoPanel_, &VideoPanel::showFullScreen, this, &SingleVideoPlayer::show_fullScreen_triggered);
+    connect(videoPanel_, &VideoPanel::openFileRequested, this, &SingleVideoPlayer::on_actionOpenVideo_triggered);
+    connect(videoPanel_, &VideoPanel::openFolderRequested, this, &SingleVideoPlayer::on_actionOpenVideoFolder_triggered);
 
     qApp->installEventFilter(this);
 }
@@ -92,8 +95,10 @@ void SingleVideoPlayer::on_actionOpenVideo_triggered()
         return;
     }
 
-    videoPanel_->playerCore()->open(filePath);
-    videoPanel_->playerCore()->play();
+    QQueue<QString> playlist;
+    playlist.enqueue(filePath);
+    videoPanel_->setPlayList(playlist);
+    videoPanel_->playWithList();
 }
 
 void SingleVideoPlayer::on_actionAbout_triggered()
@@ -101,7 +106,7 @@ void SingleVideoPlayer::on_actionAbout_triggered()
     QMessageBox::about(
         this,
         tr("About"),
-        tr("Video Player\n\nQt 6 + FFmpeg based local media player."));
+        tr("Single Video Player\n\nQt 6 + FFmpeg based local media player.\n\nVersion: 1.0"));
 }
 
 void SingleVideoPlayer::show_fullScreen_triggered()
@@ -117,4 +122,42 @@ void SingleVideoPlayer::show_fullScreen_triggered()
     {
         menuBar()->hide();
     }
+}
+
+void SingleVideoPlayer::on_actionOpenVideoFolder_triggered()
+{
+    const QString folderPath = QFileDialog::getExistingDirectory(
+        this,
+        tr("Select Video Folder"),
+        QString(),
+        QFileDialog::ShowDirsOnly | QFileDialog::DontResolveSymlinks);
+
+    if (folderPath.isEmpty())
+        return;
+
+    QDir dir(folderPath);
+    QStringList filters;
+    filters << "*.mp4" << "*.mkv" << "*.avi" << "*.mov" << "*.flv"
+            << "*.wmv" << "*.ts" << "*.m4v";
+    dir.setNameFilters(filters);
+    dir.setFilter(QDir::Files | QDir::Readable);
+    QStringList fileList = dir.entryList(QDir::Files, QDir::Name);
+
+    if (fileList.isEmpty())
+    {
+        QMessageBox::warning(
+            this,
+            tr("Warnming"),
+            tr("Can't find any video."));
+        return;
+    }
+
+    QQueue<QString> playlist;
+    for (const QString &fileName : fileList)
+    {
+        playlist.enqueue(dir.absoluteFilePath(fileName));
+    }
+
+    videoPanel_->setPlayList(playlist);
+    videoPanel_->playWithList();
 }

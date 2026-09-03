@@ -20,6 +20,7 @@ public:
 
 private slots:
     void on_actionOpenVideo_triggered();
+    void on_actionOpenVideoFolder_triggered();
     void on_actionAbout_triggered();
     void show_fullScreen_triggered();
 

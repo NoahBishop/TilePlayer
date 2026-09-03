@@ -13,10 +13,10 @@ public:
     void setExternalClock(double pts);
     double getExternalClock() const;
 
-    // 有音频流返回音频时钟，否则返回外部时钟
+    // if has audio return audio clock, else return extrnal clock
     double getMasterClock() const;
 
-    // 返回 videoPts - masterClock（正=视频超前需等待，负=视频落后需丢帧）
+    // return videoPts - masterClock（pos = video frame need wait，neg=drop video frame）
     double getDelay(double videoPts) const;
 
     void setHasAudio(bool has);

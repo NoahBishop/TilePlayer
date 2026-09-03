@@ -17,7 +17,7 @@ public:
     explicit Demuxer(QObject *parent = nullptr);
     ~Demuxer() override;
 
-    // 打开文件（在主线程调用，不启动线程）
+    // open media file
     bool open(const QString &filePath);
     void close();
 

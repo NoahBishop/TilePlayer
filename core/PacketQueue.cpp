@@ -46,13 +46,16 @@ int PacketQueue::pop(AVPacket *pkt)
     if (flushFlag_)
     {
         flushFlag_ = false;
-        return 1; // flush 信号
+        return 1;
     }
 
     AVPacket *front = queue_.front();
     queue_.pop();
     av_packet_move_ref(pkt, front);
     av_packet_free(&front);
+
+    cond_.notify_one();
+
     return 0;
 }
 

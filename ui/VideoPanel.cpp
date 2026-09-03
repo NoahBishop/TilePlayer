@@ -12,6 +12,9 @@
 #include <QPushButton>
 #include <QSlider>
 #include <QVBoxLayout>
+#include <QMenu>
+#include <QContextMenuEvent>
+#include <QActionGroup>
 
 VideoPanel::VideoPanel(QWidget *parent)
     : QWidget(parent), ui(new Ui::VideoPanel)
@@ -49,7 +52,8 @@ VideoPanel::VideoPanel(QWidget *parent)
                 setUiLocked(true);
                 if (renderer_)
                     renderer_->cleanScreen();
-            });
+
+                playWithList(); });
 
     setUiLocked(true);
 }
@@ -64,9 +68,34 @@ void VideoPanel::setControlsVisible(bool visible)
     ui->controlBar->setVisible(visible);
 }
 
+void VideoPanel::disableFullScreenBtnVisable()
+{
+    ui->fullScreenBtn->hide();
+}
+
 void VideoPanel::setSeekBarEnabled(bool enabled)
 {
     ui->seekSlider->setEnabled(enabled);
+}
+
+void VideoPanel::setPlayList(QQueue<QString> &playList)
+{
+    playList_ = playList;
+}
+
+void VideoPanel::playWithList()
+{
+    // play next video
+    if (!playList_.empty())
+    {
+        QString path = playList_.dequeue();
+
+        if (!path.isEmpty())
+        {
+            playerCore_->open(path);
+            playerCore_->play();
+        }
+    }
 }
 
 void VideoPanel::setUiLocked(bool locked)
@@ -124,6 +153,66 @@ void VideoPanel::PlayPauseClick()
     onPlayPauseClicked();
 }
 
+void VideoPanel::StopClick()
+{
+    if (playerCore_->state() == PlayState::Stopped)
+    {
+        return;
+    }
+    onStopClicked();
+}
+
+void VideoPanel::contextMenuEvent(QContextMenuEvent *event)
+{
+    QMenu menu(this);
+    QAction *openFileAction = menu.addAction(tr("Open Video"));
+    QAction *openFolderAction = menu.addAction(tr("Open Folder"));
+
+    connect(openFileAction, &QAction::triggered, this, [this]()
+            { emit openFileRequested(); });
+    connect(openFolderAction, &QAction::triggered, this, [this]()
+            { emit openFolderRequested(); });
+
+    menu.addSeparator();
+    QMenu *aspectMenu = menu.addMenu(tr("Aspect Ratio"));
+
+    QActionGroup *aspectGroup = new QActionGroup(this);
+    aspectGroup->setExclusive(true);
+
+    QAction *stretchAction = aspectMenu->addAction(tr("Stretch"));
+    stretchAction->setCheckable(true);
+    stretchAction->setData(0);
+    aspectGroup->addAction(stretchAction);
+
+    QAction *FitAction = aspectMenu->addAction(tr("Fit"));
+    FitAction->setCheckable(true);
+    FitAction->setData(1);
+    aspectGroup->addAction(FitAction);
+
+    QAction *cropAction = aspectMenu->addAction(tr("Crop"));
+    cropAction->setCheckable(true);
+    cropAction->setData(2);
+    aspectGroup->addAction(cropAction);
+
+    if (aspectRatioMode_ == VideoRenderer::DisplayMode::Stretch)
+    {
+        stretchAction->setChecked(true);
+    }
+    else if (aspectRatioMode_ == VideoRenderer::DisplayMode::Fit)
+    {
+        FitAction->setChecked(true);
+    }
+    else if (aspectRatioMode_ == VideoRenderer::DisplayMode::Crop)
+    {
+        cropAction->setChecked(true);
+    }
+
+    connect(aspectGroup, &QActionGroup::triggered,
+            this, &VideoPanel::onAspectRatioActionTriggered);
+
+    menu.exec(event->globalPos());
+}
+
 void VideoPanel::onPlayPauseClicked()
 {
     if (playerCore_->state() == PlayState::Playing)
@@ -142,6 +231,8 @@ void VideoPanel::onStopClicked()
     setUiLocked(true);
     if (renderer_)
         renderer_->cleanScreen();
+
+    playList_.clear();
 }
 
 void VideoPanel::onFullScreenClicked()
@@ -202,6 +293,17 @@ void VideoPanel::onStateChanged(PlayState state)
     {
         setUiLocked(false);
     }
+}
+
+void VideoPanel::onAspectRatioActionTriggered(QAction *action)
+{
+    if (!renderer_)
+        return;
+
+    int modeInt = action->data().toInt();
+    VideoRenderer::DisplayMode mode = static_cast<VideoRenderer::DisplayMode>(modeInt);
+    aspectRatioMode_ = mode;
+    renderer_->setDisplayMode(mode);
 }
 
 QString VideoPanel::formatTime(int64_t ms)

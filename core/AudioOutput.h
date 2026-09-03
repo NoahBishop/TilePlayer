@@ -23,10 +23,10 @@ public:
 
     void applyVolume();
 
-    // 写入 PCM 数据（解码线程调用）
+    // write PCM date (decodec thread call)
     qint64 writeData(const char *data, qint64 len) override;
 
-    // 音频设备读取（音频线程调用）
+    // read PCM date (sink thread call)
     qint64 readData(char *data, qint64 maxlen) override;
     qint64 bytesAvailable() const override;
     bool isSequential() const override { return true; }

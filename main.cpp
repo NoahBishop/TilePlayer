@@ -1,5 +1,5 @@
 #include <QApplication>
-#include "ui/SingleVideoPlayer.h"
+#include "ui/launcherwindow.h"
 #include <QFile>
 
 extern "C"
@@ -11,8 +11,9 @@ int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
     app.setApplicationName("VideoPlayer");
+    app.setWindowIcon(QIcon(":/icons/media.png"));
 
-    SingleVideoPlayer window;
+    LauncherWindow window;
     window.show();
 
     return app.exec();

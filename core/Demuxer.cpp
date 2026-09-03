@@ -166,7 +166,7 @@ void Demuxer::run()
 
     while (!stopRequested_.load())
     {
-        // 处理 seek 请求
+        // handle seek
         if (seekRequested_.load())
         {
             seekRequested_.store(false);
@@ -184,7 +184,7 @@ void Demuxer::run()
         int ret = av_read_frame(fmtCtx_, pkt);
         if (ret < 0)
         {
-            // 文件结束或读取错误
+            // file end or error
             if (ret == AVERROR_EOF)
             {
                 LOG_INFO("Demuxer av_read_frame finished"

@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>LauncherWindow</class>
+ <widget class="QMainWindow" name="LauncherWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>480</width>
+    <height>320</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>480</width>
+    <height>320</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>480</width>
+    <height>320</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Video Player</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QMainWindow, #centralwidget {
+    background: transparent;
+}
+#rootPanel {
+    background: #EEEEEE;
+    border: 1px solid #e5e7eb;
+    border-radius: 24px;
+}
+QLabel#titleLabel {
+    color: #111827;
+    font-size: 22px;
+    font-weight: 700;
+}
+QLabel#subtitleLabel {
+    color: #6b7280;
+    font-size: 12px;
+}
+QLabel#badge {
+    color: #4b5563;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 4px 10px;
+}
+QPushButton#btnClose {
+    color: #6b7280;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    min-width: 28px;
+    max-width: 28px;
+    min-height: 28px;
+    max-height: 28px;
+}
+QPushButton#btnClose:hover {
+    background: #e5e7eb;
+}
+QPushButton#btnSingle,
+QPushButton#btnMulti {
+    background: #fafafa;
+    color: #111827;
+    border: 1px solid #e5e7eb;
+    border-radius: 22px;
+    padding: 16px;
+}
+QPushButton#btnSingle:hover,
+QPushButton#btnMulti:hover {
+    background: white;
+    border: 1px solid #cbd5e1;
+}
+QPushButton#btnSingle:pressed,
+QPushButton#btnMulti:pressed {
+    background: #f3f4f6;
+}
+QLabel#cardTitle {
+    color: #111827;
+    font-size: 16px;
+    font-weight: 700;
+}
+QLabel#cardDesc {
+    color: #6b7280;
+    font-size: 12px;
+}
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="leftMargin">
+     <number>8</number>
+    </property>
+    <property name="topMargin">
+     <number>8</number>
+    </property>
+    <property name="rightMargin">
+     <number>8</number>
+    </property>
+    <property name="bottomMargin">
+     <number>8</number>
+    </property>
+    <item>
+     <widget class="QFrame" name="rootPanel">
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
+      <layout class="QVBoxLayout" name="rootLayout">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <property name="leftMargin">
+        <number>20</number>
+       </property>
+       <property name="topMargin">
+        <number>18</number>
+       </property>
+       <property name="rightMargin">
+        <number>20</number>
+       </property>
+       <property name="bottomMargin">
+        <number>18</number>
+       </property>
+       <item>
+        <layout class="QHBoxLayout" name="headerLayout">
+         <item>
+          <layout class="QVBoxLayout" name="titleLayout">
+           <item>
+            <widget class="QLabel" name="titleLabel">
+             <property name="text">
+              <string>Video Player</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="subtitleLabel">
+             <property name="text">
+              <string>Choose a playback mode</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <spacer name="headerSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnClose">
+           <property name="minimumSize">
+            <size>
+             <width>24</width>
+             <height>24</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>24</width>
+             <height>24</height>
+            </size>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset resource="../icons.qrc">
+             <normaloff>:/icons/close.png</normaloff>:/icons/close.png</iconset>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="cardsLayout">
+         <property name="spacing">
+          <number>14</number>
+         </property>
+         <item>
+          <widget class="QPushButton" name="btnSingle">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>172</height>
+            </size>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="toolTip">
+            <string>Single-View</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset resource="../icons.qrc">
+             <normaloff>:/icons/single.png</normaloff>:/icons/single.png</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>72</width>
+             <height>72</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="btnMulti">
+           <property name="minimumSize">
+            <size>
+             <width>0</width>
+             <height>172</height>
+            </size>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+           <property name="toolTip">
+            <string>Multi-View</string>
+           </property>
+           <property name="text">
+            <string/>
+           </property>
+           <property name="icon">
+            <iconset resource="../icons.qrc">
+             <normaloff>:/icons/multi.png</normaloff>:/icons/multi.png</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>72</width>
+             <height>72</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources>
+  <include location="../icons.qrc"/>
+ </resources>
+ <connections/>
+</ui>

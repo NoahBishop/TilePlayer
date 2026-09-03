@@ -6,5 +6,9 @@
         <file alias="volume.png">resources/icons/volume.png</file>
         <file alias="full_screen.png">resources/icons/full_screen.png</file>
 		<file alias="default.png">resources/icons/default.png</file>
+		<file alias="single.png">resources/icons/single.png</file>
+		<file alias="multi.png">resources/icons/multi.png</file>
+		<file alias="close.png">resources/icons/close.png</file>
+		<file alias="media.png">resources/icons/media.png</file>
     </qresource>
 </RCC>
