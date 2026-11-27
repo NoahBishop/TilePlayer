@@ -42,7 +42,6 @@ Launch the application. A launcher window appears with buttons:
 - **Multi Player** – opens a window with multiple panels. Use the toolbar/menu to switch layout modes.
 - Use the **Open Video** action to select a video file, or **Open Folder** to load all videos from a folder.
 - In multi-player mode, right‑click a panel to open a video for that specific panel.
-- Press `F` or `F11` to toggle fullscreen (in single player), or use the menu.
 
 ## Notes
 
