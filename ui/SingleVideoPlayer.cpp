@@ -106,7 +106,7 @@ void SingleVideoPlayer::on_actionAbout_triggered()
     QMessageBox::about(
         this,
         tr("About"),
-        tr("Single Video Player\n\nQt 6 + FFmpeg based local media player.\n\nVersion: 1.0"));
+        tr("Single Video Player\n\nQt 6 + FFmpeg based local media player.\n\nVersion: 2.1"));
 }
 
 void SingleVideoPlayer::show_fullScreen_triggered()

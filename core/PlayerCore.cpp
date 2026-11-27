@@ -172,6 +172,8 @@ void PlayerCore::open(const QString &filePath)
     }
 
     videoCodecCtx_ = avcodec_alloc_context3(vCodec);
+    videoCodecCtx_->thread_count = 0;
+    videoCodecCtx_->thread_type = FF_THREAD_FRAME | FF_THREAD_SLICE;
     if (!videoCodecCtx_ || avcodec_parameters_to_context(videoCodecCtx_, vStream->codecpar) < 0 ||
         avcodec_open2(videoCodecCtx_, vCodec, nullptr) < 0)
     {
@@ -448,7 +450,8 @@ void PlayerCore::seek(int64_t positionMs)
 
     // Only in Paused state need tell
     // in play() func call audioOutput start
-    if(state_ == PlayState::Paused){
+    if (state_ == PlayState::Paused)
+    {
         audioOutputNeedsStart_ = true;
     }
 }

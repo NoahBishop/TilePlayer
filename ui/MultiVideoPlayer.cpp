@@ -161,7 +161,8 @@ void MultiVideoPlayer::show_fullScreen_triggered()
 
 void MultiVideoPlayer::on_actionOpenVideo_triggered(VideoPanel *panel)
 {
-    if(panel == nullptr){
+    if (panel == nullptr)
+    {
         return;
     }
 
@@ -184,7 +185,8 @@ void MultiVideoPlayer::on_actionOpenVideo_triggered(VideoPanel *panel)
 
 void MultiVideoPlayer::on_actionOpenVideoFolder_triggered(VideoPanel *panel)
 {
-    if(panel == nullptr){
+    if (panel == nullptr)
+    {
         return;
     }
 
@@ -254,7 +256,7 @@ void MultiVideoPlayer::on_actionAbout_triggered()
     QMessageBox::about(
         this,
         tr("About"),
-        tr("Multi Video Player\n\nQt 6 + FFmpeg based local media player.\n\nVersion: 1.0"));
+        tr("Multi Video Player\n\nQt 6 + FFmpeg based local media player.\n\nVersion: 2.1"));
 }
 
 void MultiVideoPlayer::setQuadLayout()
@@ -357,14 +359,13 @@ void MultiVideoPlayer::setMainRightSidebarLeftLayout()
 
 void MultiVideoPlayer::connectHandleForVideoPanel(VideoPanel *panel)
 {
-    if(panel == nullptr){
+    if (panel == nullptr)
+    {
         return;
     }
 
-    connect(panel, &VideoPanel::openFileRequested, this, [this, panel](){
-        on_actionOpenVideo_triggered(panel);
-    });
-    connect(panel, &VideoPanel::openFolderRequested, this, [this, panel](){
-        on_actionOpenVideoFolder_triggered(panel);
-    });
+    connect(panel, &VideoPanel::openFileRequested, this, [this, panel]()
+            { on_actionOpenVideo_triggered(panel); });
+    connect(panel, &VideoPanel::openFolderRequested, this, [this, panel]()
+            { on_actionOpenVideoFolder_triggered(panel); });
 }
