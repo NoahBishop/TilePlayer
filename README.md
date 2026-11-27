@@ -2,6 +2,8 @@
 
 A simple video player built with Qt6, FFmpeg, and OpenGL. Supports single and multi-video playback with several layout modes.
 
+![SharedScreenshot.jpg](https://files.seeusercontent.com/2026/11/27/Zcv4/SharedScreenshot.jpg)
+
 ## Features
 
 - Single video playback window
